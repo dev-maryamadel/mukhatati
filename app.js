@@ -100,21 +100,12 @@ form.onsubmit=e=>{
   Object.assign(record,{start,end,period:field('day').value,category:field('category').value,priority:field('priority').value,done:editing?.done||false});
   selected=asDate(record.period);
  }else{record.target=Number(field('target').value);record.count=Math.min(editing?.count||0,record.target);record.unit=field('unit').value.trim();}
- S.set(record);$('editor').close();notify('تم الحفظ');
+ if (S.set(record)) { $('editor').close(); notify('تم الحفظ'); }
 };
 function shift(n){if(view==='month')selected=new Date(selected.getFullYear(),selected.getMonth()+n,1,12);else selected=addDays(selected,n*(view==='week'?7:1));render();}
 $('back').onclick=()=>shift(-1);$('forward').onclick=()=>shift(1);$('today').onclick=()=>{selected=asDate(keyDate(new Date()));render();};
 $('date').onchange=e=>{if(e.target.value){selected=asDate(e.target.value);render();}};$('filter').onchange=render;
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render();$('items').animate?.([{opacity:.5},{opacity:1}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:180});});
-function account(){const code=S.code();$('own-key').hidden=!code;$('create-key').hidden=!!code;$('key-output').value=code;}
-$('account').onclick=()=>{account();$('sync-message').textContent='';$('sync-dialog').showModal();};
-async function link(code,existing){
- $('sync-message').textContent='جارٍ الربط…';$('create-key').disabled=true;$('join').querySelector('button').disabled=true;
- try{await S.connect(code,existing);account();$('key-input').value='';$('sync-message').textContent=$('sync-status').textContent;}
- catch(e){$('sync-message').textContent=/[\u0600-\u06ff]/.test(e.message)?e.message:'تعذّر الربط. تحققي من الإنترنت وحاولي مرة أخرى.';}
- finally{$('create-key').disabled=false;$('join').querySelector('button').disabled=false;}
-}
-$('create-key').onclick=()=>link(S.generate(),false);$('join').onsubmit=e=>{e.preventDefault();link($('key-input').value.trim().toLowerCase(),true);};
-$('copy-key').onclick=async()=>{try{await navigator.clipboard.writeText(S.code());$('sync-message').textContent='نُسخ الرمز.';}catch{$('key-output').select();}};
 window.addEventListener('plannerchange',()=>{if(!document.activeElement?.matches('#review textarea'))render();});
-render();S.sync();
+window.addEventListener('plannersaveerror', () => notify('تعذّر الحفظ على هذا الجهاز. تحقّقي من مساحة التخزين وإعدادات المتصفح.'));
+render();

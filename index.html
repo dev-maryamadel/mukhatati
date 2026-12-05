@@ -9,7 +9,7 @@
 <div class="shell">
 <aside><div class="brand"><span class="mark">✿</span> مخطّطي</div><div class="rule"></div>
 <nav aria-label="صفحات المخطط"><button data-view="day">☀ <span>يومي</span></button><button data-view="week">▦ <span>أسبوعي</span></button><button data-view="month">◷ <span>شهري</span></button></nav>
-<button id="account" class="account">☁ <span id="sync-status" role="status">مزامنة الأجهزة</span></button></aside>
+<small class="account">الحفظ على هذا الجهاز</small></aside>
 <main>
 <header><div><div id="dateline"></div><h1 id="heading">مهام اليوم</h1></div><button id="add" class="primary">＋ إضافة مهمة</button></header>
 <section id="tip"><div><small>نصيحة الأسبوع</small><p id="saying"></p></div><span aria-hidden="true">✳</span></section>
@@ -27,9 +27,6 @@
 <div class="row"><label>الأولوية<select name="priority"><option>عادي</option><option>مهم</option><option>ضروري</option></select></label><label>التصنيف<select name="category"><option>شخصي</option><option>عمل</option></select></label></div></div>
 <div id="goal-fields"><div class="row"><label>العدد المستهدف<input name="target" type="number" min="1" max="9999" value="1"></label><label>وحدة القياس<input name="unit" placeholder="مثل: فصل" maxlength="25"></label></div></div>
 <button class="primary wide">حفظ</button></form></dialog>
-<dialog id="sync-dialog"><div class="dlg-head"><h2>مزامنة أجهزتي</h2><button class="close" aria-label="إغلاق">×</button></div><p>اربطِي الجهازين بنفس رمز المخطط. احتفظي بالرمز لنفسك؛ يمنح حامله الوصول إلى مهامك.</p>
-<button class="primary wide" id="create-key">تفعيل المزامنة لهذا المخطط</button><div id="own-key" hidden><label>رمز مخططي<input readonly dir="ltr" id="key-output"></label><button id="copy-key">نسخ الرمز</button></div>
-<form id="join"><label>ربط هذا الجهاز بمخطط موجود<input dir="ltr" id="key-input" placeholder="رمز المخطط من جهازك الآخر" required autocomplete="off"></label><button class="wide">ربط ودمج المهام</button></form><p id="sync-message" role="status"></p></dialog>
 <div id="notice" role="status" hidden><span></span><button hidden>تراجع</button></div>
-<script src="sync.js" defer></script><script src="app.js" defer></script>
+<script src="sync.js?v=local1" defer></script><script src="app.js?v=local1" defer></script>
 </body></html>
