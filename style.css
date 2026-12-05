@@ -9,3 +9,68 @@ main{padding-top:10px;min-width:0}header,.listhead,.period,.dlg-head,.task,.goal
 dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-radius:20px;padding:22px;background:#fffdfa;color:var(--ink);max-height:90dvh}dialog::backdrop{background:#3529376b;backdrop-filter:blur(3px)}.close{background:transparent;font:24px system-ui}.row{display:flex;gap:10px}.row>label{flex:1;min-width:0}form label,dialog label,#review label{display:grid;gap:3px;margin:10px 0}input,select,textarea{border:1px solid var(--line);padding:6px 10px;border-radius:9px;max-width:100%;background:#fff}input[type=time],input[type=date],input[dir=ltr]{font:16px system-ui;min-height:40px}.wide{width:100%;margin-top:10px}.danger{color:#944350}#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;background:#442f48;color:white;padding:9px 18px;border-radius:15px;font-size:21px}#notice button{margin-inline-start:15px}
 [hidden]{display:none!important}@media(max-width:720px){body{font-size:22px}.shell{display:block;padding:0 16px 85px}aside{position:static;height:auto;padding:9px 0 3px;border:0;background:none;flex-direction:row;align-items:center;justify-content:space-between}.brand{font-size:36px}.mark{font-size:25px}.account{margin:0;font-size:18px}.rule{display:none}nav{z-index:3;position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:8px 10px max(8px,env(safe-area-inset-bottom));background:#fffdfa;border-top:1px solid var(--line)}nav button{flex:1;text-align:center}.task,.goal{padding:12px}.task{gap:7px}#notice{bottom:78px;width:max-content;max-width:90vw}#tip{padding:14px;margin-top:16px}#strip button{font-size:16px}#strip{gap:3px}#dateline{font-size:17px}.period{gap:4px}h2{font-size:28px}}
 @media(prefers-reduced-motion:no-preference){.appears{animation:arrive .25s ease-out}.done .check{animation:tick .22s ease-out}@keyframes arrive{from{opacity:.35;transform:translateY(4px)}}@keyframes tick{50%{transform:scale(1.12)}}}
+
+@media (max-width: 720px) {
+  body { font-size: 17px; line-height: 1.4; }
+  .shell { padding-inline: 12px; }
+  .brand { font-size: 27px; gap: 7px; }
+  .mark { font-size: 20px; }
+  .account, #dateline, small, .hint, .task .hint { font-size: 14px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 19px; }
+  header { gap: 6px; }
+  #add, nav button { min-height: 44px; }
+  #tip { margin: 12px 0; padding: 10px 13px; gap: 8px; }
+  #tip p { font-size: 18px; }
+  #tip > span { font-size: 28px; }
+  .period { margin: 10px 0; }
+  #strip button { font-size: clamp(12px, 3.4vw, 15px); min-height: 44px; padding: 3px 0; }
+  #strip b { font-size: 14px; }
+  .listhead { margin: 12px 0 6px; }
+  .listhead select, .minor, #notice { font-size: 16px; }
+  .task, .goal, #summary, #review { padding: 10px 12px; }
+  .empty { padding: 16px 10px; }
+  .ring { width: 84px; height: 84px; }
+  .ring b { width: 66px; height: 66px; font-size: 25px; }
+  dialog { padding: 14px; }
+  dialog input, dialog select, textarea { font-size: 16px; }
+}
+
+:root {color-scheme:dark;--paper:#211626;--ink:#f4eaf5;--plum:#d6b4e7;--soft:#46314e;--muted:#d0bdd4;--line:#69516e;--panel:#302236;--accent:#dec0ea;--button-ink:#342039;--tip:#423046}
+:root[data-theme=day] {color-scheme:light;--paper:#faf3e7;--ink:#412d40;--plum:#68466a;--soft:#eee1e8;--muted:#705e6c;--line:#dccbd3;--panel:#fffbf2;--accent:#694769;--button-ink:#fffaf4;--tip:#f4e3cc}
+body {isolation:isolate;min-height:100vh}
+.scenery {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 5% 5%,#58365c,transparent 52%),#211626}
+.scenery::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 7% 4%,#ffde9f,transparent 38%),linear-gradient(125deg,#fff9e9,#f2e8dd);opacity:0}
+.moon {position:absolute;left:3vw;top:3vh;width:clamp(30px,5vw,68px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbff,#c1aaca);box-shadow:0 0 42px #d0a8dc77}
+[data-theme=day] .scenery::before {opacity:1}
+[data-theme=day] .moon {opacity:0;transform:translateY(8px)}
+.sprig {position:absolute;bottom:-12px;width:clamp(55px,10vw,150px);opacity:.72}.sprig.left {left:-14px;transform:rotate(13deg)}.sprig.right {right:-15px;transform:scaleX(-1)}
+aside,dialog,.task,.goal,.empty,#summary,#review,.period button,#strip button,input,select,textarea,nav {background:var(--panel);color:var(--ink)}
+nav button,.minor {color:var(--muted)}#tip {background:var(--tip);color:var(--ink)}#tip small,#tip>span {color:var(--plum)}
+.primary,#strip .active,.done .check,.choices [aria-pressed=true]{background:var(--accent);color:var(--button-ink)}
+.ring b {background:var(--panel)}.ring {background:conic-gradient(var(--plum) var(--n),var(--soft) 0)}
+#theme {align-self:flex-start;background:var(--panel);color:var(--plum);border:1px solid var(--line);font-size:16px;min-height:40px}
+.flower {width:24px;height:32px;object-fit:contain;transform-origin:50% 95%}
+@media (max-width:720px){aside {background:transparent}.sprig {width:43px;opacity:.46}.sprig.left,.sprig.right {bottom:52px}.moon {top:8px;left:16px;width:30px}}
+@media (prefers-reduced-motion:no-preference){.scenery::before,.moon {transition:opacity .7s ease,transform .7s ease}aside,dialog,.task,.goal,#tip,#review,#summary,nav,button {transition:background-color .45s ease,color .35s ease,border-color .35s ease}}
+
+#theme {width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;font:22px/1 system-ui}
+.listhead {justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.listhead #add {min-height:36px;padding:4px 12px;border-radius:9px;font-size:16px;line-height:1.4}
+.listhead #filter {margin-inline-start:auto}
+@media (min-width:721px) {
+  body {font-size:17px;line-height:1.4}
+  .shell {max-width:1040px;grid-template-columns:165px minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:18px 24px 28px}
+  aside {top:18px;height:fit-content;padding:16px 10px;border-radius:15px}
+  .rule {margin:12px 0} nav {gap:4px}
+  h1 {font-size:34px} h2 {font-size:23px} h3 {font-size:20px}
+  #dateline,small,.hint,.task .hint,.minor,.listhead select {font-size:15px}
+  #tip {margin:15px 0 10px;padding:10px 16px} #tip p {font-size:20px} #tip>span {font-size:30px}
+  .period {margin:12px 0}.period button {min-height:32px}
+  #strip button {font-size:15px;padding:4px 0} #strip b {font-size:14px}
+  .task,.goal,.empty,#review,#summary {padding:10px 14px;margin:6px 0}
+  .listhead {margin:14px 0 8px}
+  .ring {width:84px;height:84px}.ring b {width:66px;height:66px;font-size:25px}
+  dialog {width:min(380px,90vw);padding:16px}
+}

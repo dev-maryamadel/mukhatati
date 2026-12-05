@@ -17,13 +17,35 @@ function meter(value){const bar=el('div',undefined,'meter');const fill=el('i');f
 function notify(text,revert){clearTimeout(timer);const n=$('notice');n.hidden=false;n.querySelector('span').textContent=text;undo=revert;n.querySelector('button').hidden=!revert;timer=setTimeout(()=>{n.hidden=true;undo=null;},5500);}
 $('notice').querySelector('button').onclick=()=>{if(undo)undo();$('notice').hidden=true;undo=null;};
 function removeItem(item){S.set({...item,deleted:true});notify('حُذف العنصر',()=>S.set({...item,deleted:false}));}
+const root = document.documentElement;
+function showTheme() {
+ const day = root.dataset.theme === 'day';
+ $('theme').textContent = day ? '☾' : '☀';
+ $('theme').setAttribute('aria-label', day ? 'تفعيل الوضع الليلي' : 'تفعيل الوضع النهاري');
+ document.querySelector('meta[name="theme-color"]').content = day ? '#fbf3e7' : '#221527';
+}
+showTheme();
+$('theme').onclick = () => {
+ root.dataset.theme = root.dataset.theme === 'day' ? 'night' : 'day';
+ try { localStorage.setItem('tssks.theme', root.dataset.theme); } catch {}
+ showTheme();
+};
 function taskCard(item){
  const card=el('article',undefined,'task'+(item.done?' done':''));
- const check=action(item.done?'✓':'',()=>S.set({...item,done:!item.done}),'check',item.done?'إعادة فتح المهمة':'إنجاز المهمة');
+ const check=action(item.done?'✓':'',()=>{
+  if (!S.set({...item,done:!item.done}) || item.done) return;
+  const flower = Array.from(document.querySelectorAll('.task')).find(row=>row.dataset.id===item.id)?.querySelector('.flower');
+  if (flower && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+   flower.animate([{transform:'scale(.25) rotate(-28deg)',opacity:0},{transform:'scale(1.15) rotate(4deg)',opacity:1},{transform:'scale(1) rotate(0)'}],{duration:620,easing:'ease-out'});
+ },'check',item.done?'إعادة فتح المهمة':'إنجاز المهمة');
  check.setAttribute('aria-pressed',String(item.done));
  const info=el('div',undefined,'info');
  info.append(el('h3',item.title,'title'),el('div',[item.start,item.end].filter(Boolean).join(' – ')+(item.start||item.end?' · ':'')+[item.category,item.priority].filter(Boolean).join(' · '),'hint'));
- card.append(check,info,action('تعديل',()=>openEditor(item),'minor'));return card;
+ card.dataset.id=item.id;
+ const flower=el('img',undefined,'flower'); flower.alt=''; flower.src='lavender.svg';
+ card.append(check,info);
+ if(item.done) card.append(flower);
+ card.append(action('تعديل',()=>openEditor(item),'minor'));return card;
 }
 function goalCard(item){
  const card=el('article',undefined,'goal'),top=el('div',undefined,'goal-top');
@@ -70,7 +92,7 @@ function render(){
  const shown=items.filter(t=>!day||!$('filter').value||t.category===$('filter').value);
  shown.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||(a.start||'99').localeCompare(b.start||'99')||a.id.localeCompare(b.id));
  $('items').replaceChildren(...shown.map(day?taskCard:goalCard));
- if(!shown.length)$('items').append(el('p',items.length?'ما فيه مهام بهذا التصنيف.':day?'يومك مفتوح. أضيفي أول مهمة.':'اختاري هدفًا صغيرًا وابدئي بخطوة.','empty'));
+ if(!shown.length)$('items').append(el('p',items.length?'ما فيه مهام بهذا التصنيف.':day?'أضيفي أول مهمة.':'اختاري هدفًا صغيرًا وابدئي بخطوة.','empty'));
  $('daily-progress').hidden=!day;$('daily-progress').replaceChildren();
  if(day&&items.length)$('daily-progress').append(el('small','أنجزتِ '+num(completed)+' من '+num(items.length)+' مهام'),meter(100*completed/items.length));
  reviewMonth(all);
@@ -102,10 +124,9 @@ form.onsubmit=e=>{
  }else{record.target=Number(field('target').value);record.count=Math.min(editing?.count||0,record.target);record.unit=field('unit').value.trim();}
  if (S.set(record)) { $('editor').close(); notify('تم الحفظ'); }
 };
-function shift(n){if(view==='month')selected=new Date(selected.getFullYear(),selected.getMonth()+n,1,12);else selected=addDays(selected,n*(view==='week'?7:1));render();}
-$('back').onclick=()=>shift(-1);$('forward').onclick=()=>shift(1);$('today').onclick=()=>{selected=asDate(keyDate(new Date()));render();};
+$('today').onclick=()=>{selected=asDate(keyDate(new Date()));render();};
 $('date').onchange=e=>{if(e.target.value){selected=asDate(e.target.value);render();}};$('filter').onchange=render;
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render();$('items').animate?.([{opacity:.5},{opacity:1}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:180});});
 window.addEventListener('plannerchange',()=>{if(!document.activeElement?.matches('#review textarea'))render();});
-window.addEventListener('plannersaveerror', () => notify('تعذّر الحفظ على هذا الجهاز. تحقّقي من مساحة التخزين وإعدادات المتصفح.'));
+window.addEventListener('plannersaveerror', () => notify('تعذّر حفظ التغييرات. تحقّقي من مساحة التخزين وإعدادات المتصفح.'));
 render();
